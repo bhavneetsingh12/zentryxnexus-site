@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+import TechBackground from "@/components/tech-background";
+import WaitlistForm from "@/components/waitlist-form";
 
 const capabilities = [
   {
@@ -282,6 +284,26 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+<section className="border-t border-white/10 bg-slate-900">
+  <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+    <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 md:p-12">
+      <p className="text-sm uppercase tracking-[0.2em] text-cyan-300">
+        Product Preview
+      </p>
+      <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+        LedgerMind is in active development
+      </h2>
+      <p className="mt-4 max-w-2xl text-slate-400">
+        LedgerMind is a financial technology product being developed under the
+        Zentryx Nexus ecosystem. Join the waitlist to hear when early access,
+        product updates, and launch details become available.
+      </p>
+
+      <WaitlistForm />
+    </div>
+  </div>
+</section>
 
       <Footer />
     </main>
