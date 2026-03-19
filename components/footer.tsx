@@ -38,8 +38,13 @@ export default function Footer() {
           </h4>
           <p className="mt-4 text-sm text-slate-400">Hillsboro, Oregon</p>
           <p className="mt-2 text-sm text-slate-400">
-            hello@zentryxnexus.com
-          </p>
+  <a
+    href="mailto:info@zentryxnexus.com"
+    className="hover:text-cyan-300 transition"
+  >
+    info@zentryxnexus.com
+  </a>
+</p>
         </div>
       </div>
 
