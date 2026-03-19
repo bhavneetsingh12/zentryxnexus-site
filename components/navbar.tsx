@@ -1,47 +1,75 @@
-import Link from "next/link";
+"use client";
 
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
+import Link from "next/link";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/75 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-400/10 text-sm font-semibold text-cyan-300">
-            ZN
-          </div>
-          <div>
-            <p className="text-sm font-semibold tracking-wide text-white">
-              Zentryx Nexus
-            </p>
-            <p className="text-xs text-slate-400">AI & Data Engineering</p>
-          </div>
+        
+        {/* Logo */}
+        <Link href="/" className="text-xl font-semibold tracking-wide text-white">
+          Zentryx Nexus
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm text-slate-300 transition hover:text-white"
-            >
-              {link.label}
-            </Link>
-          ))}
+        {/* Desktop Nav */}
+        <nav className="hidden gap-8 text-sm text-slate-300 md:flex">
+          <Link href="/" className="hover:text-white transition">
+            Home
+          </Link>
+          <Link href="/services" className="hover:text-white transition">
+            Services
+          </Link>
+          <Link href="/about" className="hover:text-white transition">
+            About
+          </Link>
+          <Link href="/contact" className="hover:text-white transition">
+            Contact
+          </Link>
         </nav>
 
-        <Link
-          href="/contact"
-          className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-300 transition hover:bg-cyan-400/20"
+        {/* CTA */}
+        <div className="hidden md:block">
+          <Link
+            href="/contact"
+            className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-slate-950 transition hover:bg-slate-200"
+          >
+            Talk to Us
+          </Link>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          className="text-white md:hidden"
+          onClick={() => setOpen(!open)}
         >
-          Contact
-        </Link>
+          {open ? <X /> : <Menu />}
+        </button>
       </div>
+
+      {/* Mobile Menu */}
+      {open && (
+        <div className="border-t border-white/10 bg-slate-950 md:hidden">
+          <div className="flex flex-col gap-4 px-6 py-6 text-slate-300">
+            <Link href="/" onClick={() => setOpen(false)}>
+              Home
+            </Link>
+            <Link href="/services" onClick={() => setOpen(false)}>
+              Services
+            </Link>
+            <Link href="/about" onClick={() => setOpen(false)}>
+              About
+            </Link>
+            <Link href="/contact" onClick={() => setOpen(false)}>
+              Contact
+            </Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
